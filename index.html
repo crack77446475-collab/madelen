@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Madelen ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle, #16001f, #000);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  margin-top: 30vh;
+  font-size: 2.8em;
+  color: pink;
+  text-shadow: 0 0 20px red, 0 0 40px hotpink;
+}
+
+#countdown {
+  margin-top: 15px;
+  font-size: 1.4em;
+  color: #ffb6c1;
+}
+
+#surpriseBtn {
+  margin-top: 25px;
+  padding: 15px 35px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, hotpink, red);
+  color: white;
+  box-shadow: 0 0 25px hotpink;
+  cursor: pointer;
+}
+
+#finalMessage {
+  display: none;
+  margin-top: 25px;
+  font-size: 2em;
+  color: #ffc0cb;
+  text-shadow: 0 0 20px pink;
+}
+
+/* Corazones */
+.heart {
+  position: absolute;
+  color: red;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(1); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Fuegos artificiales */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1.5s ease-out infinite;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(12); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="mainText">💖 Madelen, te amo 💖</h1>
+<div id="countdown">⏳ 5</div>
+
+<button id="surpriseBtn">🎁 Sorpresa</button>
+
+<div id="finalMessage">
+  💞 te amo infinitamente 💞
+</div>
+
+<script>
+// 🎵 Música romántica sin copyright
+function playMusic() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [261.6, 329.6, 392, 523.3];
+  let t = ctx.currentTime;
+
+  notes.forEach(freq => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.2, t + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 1);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 1);
+    t += 0.6;
+  });
+}
+
+// ❤️ Corazones
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (20 + Math.random() * 30) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 250);
+
+// 🎆 Fuegos artificiales
+function fireworks(n = 10) {
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top = Math.random() * 100 + "vh";
+    f.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1500);
+  }
+}
+setInterval(() => fireworks(2), 800);
+
+// ⏳ Cuenta regresiva
+let time = 5;
+const cd = document.getElementById("countdown");
+const interval = setInterval(() => {
+  time--;
+  cd.textContent = "⏳ " + time;
+  if (time === 0) {
+    cd.textContent = "✨ Ahora toca sorpresa ✨";
+    clearInterval(interval);
+  }
+}, 1000);
+
+// 🎁 Botón sorpresa + vibración
+document.getElementById("surpriseBtn").addEventListener("click", () => {
+  playMusic();
+  fireworks(25);
+  document.getElementById("finalMessage").style.display = "block";
+  document.getElementById("mainText").innerHTML = "💘 Para siempre, Madelen 💘";
+  if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
+});
+</script>
+
+</body>
+</html>
